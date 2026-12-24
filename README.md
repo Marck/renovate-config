@@ -26,6 +26,7 @@ The preset extends `config:recommended` itself, so a repo does not need to.
 | major | no automerge, label `major-review` | The review request is the notification. |
 | `python` / `node` image minor | no automerge, label `major-review` | A runtime minor removes or changes stdlib behaviour, so it is a major in practice. |
 | `github-actions`, any update type | automerge on branch, label `github-action` | Covers actions, runner images and release or publish workflows. A bad bump shows up as a red run, which blocks the merge. Release and publish workflows only run after the merge, so a bad major there surfaces at the next release; accepted. Comes after the major rule, so it wins. |
+| `Marck/actions` | `minimumReleaseAge: 0 days` | Our own repo, so a soak only delays our own work. Still needs a green run. |
 | `dependencyDashboard` | `enabled`, title `Renovate dependency dashboard` | One issue per repo listing everything held back, with checkboxes to force a branch now. |
 | `prConcurrentLimit` / `prHourlyLimit` | `0` / `2` | No cap on open updates, so a manual PR left open cannot starve unrelated ones; creation stays paced at 2 an hour. |
 
@@ -43,7 +44,7 @@ repos with CI on `renovate/**`). Extend it after the base preset:
 | Option | Value | Why |
 | --- | --- | --- |
 | non-major `groupName` | `all non-major` | Every non-major update in one branch, `renovate/all-non-major`, so CI runs once per window instead of once per dependency. Majors keep their own branches. |
-| `schedule` | `["* * * * 1"]` (Monday) | **The speed knob.** Change it here for every repo, or set `schedule` in one repo's `renovate.json` to override it there. Twice a week: `["* * * * 1,4"]`; every night: `["* 0-6 * * *"]`. |
+| `schedule` | `["* * * * 1,2"]` (Monday, with Tuesday as the retry) | **The speed knob.** Change it here for every repo, or set `schedule` in one repo's `renovate.json` to override it there. Mondays only: `["* * * * 1"]`; every night: `["* 0-6 * * *"]`. |
 | `timezone` | `Europe/Amsterdam` | The schedule is in local time. |
 | `updateNotScheduled` | `false` | An open branch is not rebased outside the window (each rebase is a CI run). Automerge is skipped outside the window too, so keep the window several hours long. |
 

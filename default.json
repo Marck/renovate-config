@@ -83,6 +83,13 @@
       "addLabels": [
         "github-action"
       ]
+    },
+    {
+      "description": "Marck/actions is our own repo, so a soak before adopting a release only delays our own work. Only the age gate goes: the update still needs a green run, like any other action.",
+      "matchDepNames": [
+        "Marck/actions"
+      ],
+      "minimumReleaseAge": "0 days"
     }
   ],
   "prConcurrentLimit": 0,
