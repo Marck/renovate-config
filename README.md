@@ -16,6 +16,7 @@ The preset extends `config:recommended` itself, so a repo does not need to.
 | --- | --- | --- |
 | `minimumReleaseAge` | `10 days` | Let a release soak before it reaches a cluster. |
 | `minimumReleaseAgeBehaviour` | `timestamp-optional` | Renovate's docker datasource only returns a release timestamp for Docker Hub. On the default `timestamp-required`, every ghcr.io and quay.io image stays pending forever and never gets a branch or a PR. |
+| `statusCheckNames.minimumReleaseAge` | `null` | An update forced from the dashboard while it is too young would otherwise keep a pending `renovate/stability-days` status, which blocks automerge until the 10 days are over. Without a tick nothing changes: a version that is too young still gets no branch. |
 | `extends` | `config:recommended`, `helpers:pinGitHubActionDigests` | Standard groups and semantic commits for every consumer, and actions pinned to commit digests so a moved tag cannot change what CI runs. |
 | `automergeType` | `branch` | A green non-major merges straight to the base branch, so a PR only appears when a human is needed: a major, a red run, or checks still pending after 25 hours (`prNotPendingHours`). This was `branch` once before with `ignoreTests: true`, which merged without running anything; `ignoreTests` is now `false`. |
 | `ignoreTests` | `false` | CI has to pass before an automerge. This was `true`, which made Renovate return green without even asking the platform. |

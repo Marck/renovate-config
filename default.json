@@ -16,6 +16,9 @@
   ],
   "minimumReleaseAge": "10 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "statusCheckNames": {
+    "minimumReleaseAge": null
+  },
   "rollbackPrs": true,
   "automergeType": "branch",
   "ignoreTests": false,
